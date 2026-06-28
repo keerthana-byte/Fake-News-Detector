@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fake News Detection</title>
+
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #F5EDE3; /* Soft beige */
+            padding: 40px;
+            color: #4E342E; /* Dark brown text */
+        }
+
+        .container {
+            width: 500px;
+            margin: auto;
+            background: #FFFFFF;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 8px 20px rgba(78, 52, 46, 0.25); /* warm shadow */
+            border: 1px solid #E0D6CC;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #4E342E;
+        }
+
+        .icon-title {
+            font-size: 35px;
+            margin-right: 10px;
+        }
+
+        h2 {
+            color: #4E342E;
+            margin-top: 25px;
+            font-size: 20px;
+        }
+
+        textarea, input {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #D7C4B6;
+            border-radius: 8px;
+            background: #FAF7F3;
+            outline: none;
+            transition: 0.3s ease;
+        }
+
+        textarea:focus, input:focus {
+            border-color: #795548;
+            background: #FFFFFF;
+            box-shadow: 0px 0px 8px rgba(121, 85, 72, 0.3);
+        }
+
+        button {
+            width: 100%;
+            background: #795548; /* Medium brown button */
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 17px;
+            border-radius: 8px;
+            margin-top: 15px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            background: #5D4037; /* Darker brown hover */
+        }
+
+        hr {
+            margin: 30px 0;
+            border: none;
+            border-top: 2px solid #E0D6CC;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>
+        <span class="icon-title">📰</span> 
+        Fake News Detector
+    </h1>
+
+    <!-- TEXT INPUT FORM -->
+    <h2>Check News Text</h2>
+    <form action="/predict" method="POST">
+        <textarea name="news" rows="5" placeholder="Enter news text here..." required></textarea>
+        <button type="submit">Analyze Text</button>
+    </form>
+
+    <hr>
+
+    <!-- URL INPUT FORM -->
+    <h2>Check News URL</h2>
+    <form action="/predict_url" method="POST">
+        <input type="text" name="news_url" placeholder="Enter news link (URL)" required>
+        <button type="submit">Analyze URL</button>
+    </form>
+
+</div>
+
+</body>
+</html>

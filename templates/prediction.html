@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prediction Result</title>
+
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #F5EDE3;  /* Soft beige */
+            padding: 40px;
+            color: #4E342E;  /* Dark brown text */
+        }
+
+        .container {
+            width: 600px;
+            margin: auto;
+            background: #FFFFFF;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 8px 20px rgba(78, 52, 46, 0.25);
+            border: 1px solid #E0D6CC;
+        }
+
+        h1 {
+            text-align: center;
+            color: #4E342E;
+            margin-bottom: 20px;
+        }
+
+        .result-box {
+            background: #FAF7F3;
+            padding: 15px;
+            border-left: 6px solid #795548;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .section {
+            background: #FAF7F3;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 10px;
+            border: 1px solid #E0D6CC;
+        }
+
+        .section h3 {
+            margin-top: 0;
+            color: #5D4037;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #795548;
+            padding: 12px 20px;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 16px;
+            margin-top: 20px;
+            transition: 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #5D4037;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    
+    <h1>🔎 Prediction Result</h1>
+
+    <!-- MAIN RESULT -->
+    <div class="result-box">
+        {{ prediction_text }}
+    </div>
+
+    <!-- SHOW TITLE (FOR URL INPUTS) -->
+    {% if extracted_title %}
+    <div class="section">
+        <h3>📰 Extracted Article Title</h3>
+        <p>{{ extracted_title }}</p>
+    </div>
+    {% endif %}
+
+    <!-- SHOW SUMMARY (FOR URL INPUTS) -->
+    {% if extracted_summary %}
+    <div class="section">
+        <h3>📌 Article Summary</h3>
+        <p>{{ extracted_summary }}</p>
+    </div>
+    {% endif %}
+
+    <!-- BACK BUTTON -->
+    <a class="btn" href="/">⬅ Go Back</a>
+
+</div>
+
+</body>
+</html>
